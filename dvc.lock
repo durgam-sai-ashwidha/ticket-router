@@ -60,22 +60,22 @@ stages:
       params.yaml:
         features:
           ngrams: 2
-          min_count: 2
+          min_count: 1
           buckets: 200000
         train:
-          dim: 50
-          epochs: 10
+          dim: 100
+          epochs: 20
           lr: 0.5
           batch_size: 32
           seed: 42
-          class_weighting: false
+          class_weighting: true
     outs:
     - path: metrics/fasttext.json
       hash: md5
-      md5: 6a401e4651c36d01c39e08e5d8709485
+      md5: 4a7943aa441350489839add76fce9d8b
       size: 236
     - path: models
       hash: md5
-      md5: a4c46815266393f3654228db9ec9d025.dir
-      size: 81858027
+      md5: 22ee77611ee6e7fd84f0c18d7915fd50.dir
+      size: 164507355
       nfiles: 4

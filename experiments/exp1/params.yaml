@@ -1,0 +1,15 @@
+data:
+  source: tickets
+  test_size: 0.2
+  seed: 42
+features:
+  ngrams: 2
+  min_count: 1
+  buckets: 200000
+train:
+  dim: 100
+  epochs: 20
+  lr: 0.5
+  batch_size: 32
+  seed: 42
+  class_weighting: true
