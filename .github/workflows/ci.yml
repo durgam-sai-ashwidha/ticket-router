@@ -22,6 +22,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Download Experiment 2 model
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download model-v1.0.0 \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern "ticketrouter-exp2-model.zip" \
+            --dir release
+          mkdir -p experiments/exp2/models
+          unzip -o release/ticketrouter-exp2-model.zip -d experiments/exp2/models
+          test -f experiments/exp2/models/config.json
+          test -f experiments/exp2/models/model.pt
+          test -f experiments/exp2/models/featurizer.json
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -92,13 +106,13 @@ jobs:
         run: |
           gh release download model-v1.0.0 \
             --repo "$GITHUB_REPOSITORY" \
-            --pattern "ticketrouter-model-v1.zip" \
+            --pattern "ticketrouter-exp2-model.zip" \
             --dir release
 
       - name: Extract production model
         run: |
           mkdir -p models
-          unzip -o release/ticketrouter-model-v1.zip -d models
+          unzip -o release/ticketrouter-exp2-model.zip -d models
 
           test -f models/config.json
           test -f models/model.pt
