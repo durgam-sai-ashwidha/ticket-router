@@ -1,8 +1,8 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL,
-  timeout: 15000,
+  baseURL: import.meta.env.VITE_API_BASE_URL || "/",
+  timeout: 30000,
   headers: {
     "Content-Type": "application/json",
   },
@@ -28,9 +28,9 @@ export const getTickets = async (params = {}) => {
   return response.data;
 };
 
-export default api;
-
 export const createTicket = async (ticket) => {
   const response = await api.post("/api/tickets", ticket);
   return response.data;
 };
+
+export default api;
