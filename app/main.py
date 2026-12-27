@@ -31,12 +31,9 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        origin.strip()
-        for origin in os.getenv(
-            "TICKETROUTER_CORS_ORIGINS",
-            "http://127.0.0.1:5173,http://localhost:5173"
-        ).split(",")
-        if origin.strip()
+        "https://" + "ticket-router-bu6c.onrender.com",
+        "http://" + "localhost:5173",
+        "http://" + "127.0.0.1:5173",
     ],
     allow_credentials=False,
     allow_methods=["*"],
@@ -339,4 +336,15 @@ def report_queues():
     return {
         "queue_count": len(results),
         "queues": results,
+    }
+
+
+@app.get("/")
+def home():
+    return {
+        "message": "Welcome to TicketRouter API",
+        "status": "running",
+        "docs": "/docs",
+        "health": "/health",
+        "tickets": "/api/tickets"
     }
