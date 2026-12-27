@@ -109,10 +109,21 @@ export default function SubmitTicket() {
               <input
                 required
                 type="email"
+                inputMode="email"
+                autoComplete="email"
                 maxLength={200}
+                pattern="[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
                 value={form.customer_email}
-                onChange={(e) => update("customer_email", e.target.value)}
-                placeholder="you@example.com"
+                onChange={(e) => {
+                  e.target.setCustomValidity("");
+                  update("customer_email", e.target.value.trim());
+                }}
+                onInvalid={(e) =>
+                  e.target.setCustomValidity(
+                    "Please enter a valid email address, e.g. rahul@gmail.com"
+                  )
+                }
+                placeholder="you@gmail.com"
               />
             </label>
           </div>
