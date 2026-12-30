@@ -19,12 +19,12 @@ COPY app/ ./app/
 COPY src/ ./src/
 
 # Download the existing Experiment 2 model release
-RUN python -c "import urllib.request, zipfile; url='https://github.com/durgam-sai-ashwidha/ticket-router/releases/download/model-v1.0.0/ticketrouter-exp2-model.zip'; urllib.request.urlretrieve(url, '/tmp/model.zip'); zipfile.ZipFile('/tmp/model.zip').extractall('experiments/exp2/models'); print('Experiment 2 model downloaded successfully')"
+RUN python -c "import urllib.request, zipfile; url='https://github.com/durgam-sai-ashwidha/ticket-router/releases/download/model-v1.0.0/ticketrouter-exp3-model.zip'; urllib.request.urlretrieve(url, '/tmp/model.zip'); zipfile.ZipFile('/tmp/model.zip').extractall('experiments/exp3/models'); print('Experiment 3 model downloaded successfully')"
 
 # Verify required model files
-RUN test -f experiments/exp2/models/config.json && \
-    test -f experiments/exp2/models/featurizer.json && \
-    test -f experiments/exp2/models/model.pt
+RUN test -f experiments/exp3/models/config.json && \
+    test -f experiments/exp3/models/featurizer.json && \
+    test -f experiments/exp3/models/model.pt
 
 # Render provides PORT at runtime
 CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
