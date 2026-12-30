@@ -1,0 +1,6 @@
+outs:
+- md5: 1d748e7b422ca26ab5b1d6d075ea90e1.dir
+  size: 30190708
+  nfiles: 2
+  hash: md5
+  path: prepared_exp3

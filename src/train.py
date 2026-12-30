@@ -90,8 +90,8 @@ def main():
     # 2. Load prepared datasets
     # --------------------------------------------------
 
-    train_df = pd.read_csv("data/prepared/train.csv")
-    test_df = pd.read_csv("data/prepared/test.csv")
+    train_df = pd.read_csv("data/prepared_exp3/train.csv")
+    test_df = pd.read_csv("data/prepared_exp3/test.csv")
 
     labels = sorted(train_df["label"].unique())
 
@@ -245,7 +245,7 @@ def main():
     weight_label = "weighted" if use_class_weights else "unweighted"
 
     with mlflow.start_run(
-        run_name=f"ticketrouter-fasttext-{weight_label}-dim{tp['dim']}-ng{fp['ngrams']}"
+        run_name=f"ticketrouter-exp3-fasttext-{weight_label}-dim{tp['dim']}-ng{fp['ngrams']}"
     ):
     #with mlflow.start_run(
     #    run_name=f"ticketrouter-fasttext-{"weighted" if use_class_weights else "unweighted"}-dim{tp["dim"]}-ng{fp["ngrams"]}"
@@ -358,7 +358,7 @@ def main():
         # 8. Save model artifacts
         # --------------------------------------------------
 
-        model_dir = Path("models")
+        model_dir = Path("experiments/exp3/models")
         model_dir.mkdir(parents=True, exist_ok=True)
 
         torch.save(
@@ -406,7 +406,7 @@ def main():
 
         train_seconds = time.time() - start_time
 
-        metrics_dir = Path("metrics")
+        metrics_dir = Path("experiments/exp3/metrics")
         metrics_dir.mkdir(parents=True, exist_ok=True)
 
         metrics = {
